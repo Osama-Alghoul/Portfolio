@@ -1,7 +1,7 @@
 import React from "react";
 import "@/app/globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { inter } from "@/lib/fonts";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import MemoWidget from "@/components/memo-widget";
@@ -9,10 +9,8 @@ import WebmcpColorTool from "@/components/webmcp-color-tool";
 import JsonLd from "@/components/json-ld";
 import data from "@/data.json";
 import { SITE_URL, indexableRobots } from "@/lib/site";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import DeferredAnalytics from "@/components/deferred-analytics";
 
-const inter = Inter({ subsets: ["latin"] });
 
 const TITLE = `${data.personal.name_en} (${data.personal.handle}) - Software Engineer & Web Developer`;
 const DESCRIPTION =
@@ -59,8 +57,7 @@ export default function RootLayout({
       <body
         className={`${inter.className} bg-black text-white min-h-screen overflow-x-hidden`}
       >
-        <Analytics />
-        <SpeedInsights />
+        <DeferredAnalytics />
         <JsonLd />
         <Header />
         {children}

@@ -1,6 +1,3 @@
-"use client"
-
-import { useEffect, useRef } from "react"
 import { cn } from "@/lib/utils"
 
 interface AnimatedSvgIconProps {
@@ -18,37 +15,11 @@ interface AnimatedSvgIconProps {
 }
 
 export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
-  const svgRef = useRef<SVGSVGElement>(null)
-
-  useEffect(() => {
-    const svg = svgRef.current
-    if (!svg) return
-
-    // Add animation trigger when element is in viewport
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            svg.classList.add("animate")
-          }
-        })
-      },
-      { threshold: 0.1 },
-    )
-
-    observer.observe(svg)
-
-    return () => {
-      observer.disconnect()
-    }
-  }, [])
-
   const renderIcon = () => {
     switch (type) {
       case "design":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -56,7 +27,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             <path className="svg-elem-1" d="M12 20h9"></path>
             <path className="svg-elem-2" d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -68,7 +39,6 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
       case "responsive":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -76,7 +46,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             <rect className="svg-elem-1" x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
             <line className="svg-elem-2" x1="8" y1="21" x2="16" y2="21"></line>
@@ -88,7 +58,6 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
       case "usability":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -96,7 +65,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             <path className="svg-elem-1" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
             <circle className="svg-elem-2" cx="9" cy="7" r="4"></circle>
@@ -108,7 +77,6 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
       case "performance":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -116,7 +84,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             <path className="svg-elem-1" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
           </svg>
@@ -125,7 +93,6 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
       case "interactive":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -133,7 +100,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             {/* 3D Cube */}
             <path
@@ -148,7 +115,6 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
       case "integration":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -156,7 +122,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             <rect className="svg-elem-1" x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
             <rect className="svg-elem-2" x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
@@ -169,7 +135,6 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
       case "maintenance":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -177,7 +142,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             <path
               className="svg-elem-1"
@@ -189,7 +154,6 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
       case "ecommerce":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -197,7 +161,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             <circle className="svg-elem-1" cx="9" cy="21" r="1"></circle>
             <circle className="svg-elem-2" cx="20" cy="21" r="1"></circle>
@@ -208,7 +172,6 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
       case "maps":
         return (
           <svg
-            ref={svgRef}
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
@@ -216,7 +179,7 @@ export function AnimatedSvgIcon({ type, className }: AnimatedSvgIconProps) {
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className={cn("w-12 h-12", className)}
+            className={cn("draw-icon w-12 h-12", className)}
           >
             <circle className="svg-elem-1" cx="12" cy="10" r="3"></circle>
             <path className="svg-elem-2" d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"></path>

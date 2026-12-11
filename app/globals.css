@@ -205,51 +205,90 @@ body {
   }
 }
 
-/* SVG Animation Styles */
-svg .svg-elem-1,
-svg .svg-elem-2,
-svg .svg-elem-3,
-svg .svg-elem-4,
-svg .svg-elem-5 {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  transition: stroke-dashoffset 1s ease-in-out;
-  opacity: 0;
+/* Scroll reveals without JavaScript. Content is visible in the server HTML; browsers with
+   scroll-driven animations play the reveal as the element enters the viewport, others show it
+   as is. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal-left,
+    .reveal-right,
+    .reveal-fade {
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+    .reveal-left {
+      animation-name: reveal-left;
+    }
+    .reveal-right {
+      animation-name: reveal-right;
+    }
+    .reveal-fade {
+      animation-name: fadeIn;
+    }
+  }
 }
 
-svg.animate .svg-elem-1 {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  animation: fadeIn 0.3s ease-in forwards;
-  animation-delay: 0.1s;
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-svg.animate .svg-elem-2 {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  animation: fadeIn 0.3s ease-in forwards;
-  animation-delay: 0.3s;
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-svg.animate .svg-elem-3 {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  animation: fadeIn 0.3s ease-in forwards;
-  animation-delay: 0.5s;
+/* Service icons (components/animated-svg-icon.tsx): strokes draw in as the icon scrolls into
+   view, one after another. Pure CSS: icons are fully drawn in the server HTML, and browsers
+   without scroll-driven animations just show them. */
+@keyframes svg-draw {
+  from {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
 
-svg.animate .svg-elem-4 {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  animation: fadeIn 0.3s ease-in forwards;
-  animation-delay: 0.7s;
-}
-
-svg.animate .svg-elem-5 {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  animation: fadeIn 0.3s ease-in forwards;
-  animation-delay: 0.9s;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The timeline tracks the <svg> box; its paths (which have no CSS box) follow it by name. */
+    svg.draw-icon {
+      view-timeline-name: --draw-icon;
+    }
+    svg .svg-elem-1,
+    svg .svg-elem-2,
+    svg .svg-elem-3,
+    svg .svg-elem-4,
+    svg .svg-elem-5 {
+      stroke-dasharray: 100;
+      animation: svg-draw linear both;
+      animation-duration: auto;
+      animation-timeline: --draw-icon;
+    }
+    svg .svg-elem-1 { animation-range: entry 0% cover 20%; }
+    svg .svg-elem-2 { animation-range: entry 20% cover 25%; }
+    svg .svg-elem-3 { animation-range: entry 40% cover 30%; }
+    svg .svg-elem-4 { animation-range: entry 60% cover 35%; }
+    svg .svg-elem-5 { animation-range: entry 80% cover 40%; }
+  }
 }
 
 /* Service card hover effect */

@@ -1,7 +1,3 @@
-"use client";
-
-import React from "react";
-import { useInView } from "react-intersection-observer";
 import { Briefcase, FileText, Globe2, Layers, Sparkles } from "lucide-react";
 import SkillsSet from "./skills";
 import { CustomButton } from "./custom-button";
@@ -31,10 +27,6 @@ const highlights = [
 ];
 
 export default function About() {
-  const [firstDivRef, firstDivInView] = useInView({ triggerOnce: true });
-  const [secondDivRef, secondDivInView] = useInView({ triggerOnce: true });
-  const [stackRef, stackInView] = useInView({ triggerOnce: true });
-
   return (
     <section
       id="about"
@@ -46,10 +38,7 @@ export default function About() {
         </h2>
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div
-            ref={firstDivRef}
-            className={`space-y-8 transition-all duration-1000 ${
-              firstDivInView ? "slide-in-left" : "opacity-0"
-            }`}
+            className="space-y-8 reveal-left"
           >
             <p className="text-lg md:text-xl text-gray-300 font-medium leading-relaxed">
               Hello! I&apos;m{" "}
@@ -80,10 +69,7 @@ export default function About() {
             </div>
           </div>
           <ul
-            ref={secondDivRef}
-            className={`grid sm:grid-cols-2 gap-4 transition-all duration-1000 ${
-              secondDivInView ? "slide-in-right" : "opacity-0"
-            }`}
+            className="grid sm:grid-cols-2 gap-4 reveal-right"
           >
             {highlights.map(({ icon: Icon, title, text }) => (
               <li
@@ -101,10 +87,7 @@ export default function About() {
         </div>
 
         <div
-          ref={stackRef}
-          className={`mt-16 transition-all duration-1000 ${
-            stackInView ? "fade-in" : "opacity-0"
-          }`}
+          className="mt-16 reveal-fade"
         >
           <h3 className="text-xs font-bold text-blue-400 uppercase tracking-[0.3em] text-center mb-6">
             Tech Stack

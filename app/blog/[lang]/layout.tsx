@@ -2,20 +2,13 @@
 // so <html lang dir> matches the page language: Arabic pages are served as lang="ar" dir="rtl".
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
+import { inter, plexArabic } from "@/lib/fonts";
 import "@/app/globals.css";
 import "./blog.css";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import { LOCALES, dict, isLocale, localeMeta } from "@/lib/blog";
 import { SITE_URL, indexableRobots, siteConfig } from "@/lib/site";
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic"],
-  weight: ["400", "600", "700"],
-  variable: "--font-arabic",
-});
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map((lang) => ({ lang }));
