@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent } from "@/components/ui/card";
 import { AnimatedSvgIcon } from "./animated-svg-icon";
 import { cn } from "@/lib/utils";
