@@ -37,7 +37,8 @@ export default function ProjectCard({ project }: { project: Project }) {
     const el = descRef.current;
     if (!el) return;
     const check = () => setIsClamped(el.scrollHeight > el.clientHeight + 1);
-    check();
+    // No synchronous check(): ResizeObserver fires once on observe, after layout, so reading
+    // scrollHeight there doesn't force a reflow during hydration.
     const ro = new ResizeObserver(check);
     ro.observe(el);
     return () => ro.disconnect();

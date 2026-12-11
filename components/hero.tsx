@@ -15,6 +15,7 @@ export default function Hero() {
               width={160}
               height={160}
               priority
+              fetchPriority="high"
               className="object-cover rounded-tr-[44px] rounded-bl-[44px]"
             />
           </div>
