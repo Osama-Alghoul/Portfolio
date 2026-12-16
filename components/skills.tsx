@@ -26,7 +26,7 @@ const SKILL_GROUPS: { name: string; skills: string[]; wide?: boolean }[] = [
     skills: [
       "Node.js",
       "Express",
-      "NestJS",
+      "Python",
       "PostgreSQL",
       "Drizzle ORM",
       "SQLite",
