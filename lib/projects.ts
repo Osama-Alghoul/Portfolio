@@ -372,8 +372,67 @@ export const categories: ProjectCategory[] = [
   {
     name: "Open Source & Tools",
     description:
-      "Developer tooling and automation I build and share on GitHub.",
+      "Developer tooling, bots, and automation I build and share.",
     projects: [
+      {
+        id: 19,
+        title: "Shai · Discord Bot",
+        description:
+          "A Discord bot that gets the right server members into the same co-op game. It matches people by the games they play, their PC or console, and when they're free, then invites them to game night, runs events with sign-ups, and announces new co-op releases. Includes a web dashboard with Discord sign-in for server owners. Member profiles are opt-in and can be deleted at any time. Tested and deployed to a VPS automatically on every push.",
+        image: "/shai.png",
+        tags: [
+          "Python",
+          "discord.py",
+          "SQLite",
+          "Docker",
+          "GitHub Actions",
+          "OAuth2",
+        ],
+        live: "https://shai.osssghoul.com/",
+        stats: [
+          { label: "Role", value: "Solo build" },
+          { label: "Hosting", value: "VPS · Docker" },
+        ],
+        architecture: {
+          layers: [
+            {
+              nodes: [
+                { label: "Members", sub: "Discord", icon: "user" },
+                { label: "Server Owners", sub: "browser", icon: "user" },
+              ],
+            },
+            {
+              group: "One Docker container on a VPS",
+              nodes: [
+                {
+                  label: "Python Bot",
+                  sub: "matching · events",
+                  icon: "bot",
+                  owner: "me",
+                },
+                {
+                  label: "Dashboard",
+                  sub: "aiohttp · OAuth2",
+                  icon: "frontend",
+                  owner: "me",
+                },
+              ],
+            },
+            {
+              nodes: [
+                {
+                  label: "SQLite",
+                  sub: "daily backups",
+                  icon: "db",
+                  owner: "me",
+                },
+                { label: "Steam · IGDB", sub: "game data", icon: "cloud" },
+              ],
+            },
+          ],
+          note: "If a new version doesn't come online, the deploy rolls back to the previous one.",
+        },
+      },
       {
         id: 17,
         title: "React & Next.js SEO Skill",

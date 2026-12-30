@@ -183,6 +183,11 @@
       "type": "personal"
     },
     {
+      "name": "Shai - Discord bot for co-op game nights",
+      "link": "https://shai.osssghoul.com/",
+      "type": "personal - Python (discord.py), SQLite, web dashboard, Docker on a VPS"
+    },
+    {
       "name": "Telegram bot to count electricity usage",
       "link": "https://t.me/osssghoul3addad_bot",
       "type": "personal"
