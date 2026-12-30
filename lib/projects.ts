@@ -476,28 +476,69 @@ export const categories: ProjectCategory[] = [
       },
       {
         id: 18,
-        title: "Electricity Bill Bot",
+        title: "Power Meter",
         description:
-          "A simple Telegram bot that calculates your electricity bill from your usage, right inside a Telegram chat.",
-        image: "/electricity-bot.jpg",
-        tags: ["Python", "Telegram Bot API", "Automation"],
-        link: "https://github.com/Osama-Alghoul/telegram-bot",
-        stats: [{ label: "Language", value: "Python" }],
+          "A desktop app that shows how much electricity your computer draws from the wall and what it costs, updated every 2 seconds. It breaks usage down by component and by app, forecasts the monthly bill, and warns you when you go over budget. Everything runs locally, with no account or internet needed. Built on designibraheem-bot's original Windows version: I moved the sensor readings from PowerShell into native Python and added macOS and Linux support, a Windows tray icon and mini window, smart plug readings, and saving tips.",
+        image: "/powermeter.jpg",
+        tags: ["Python", "SQLite", "JavaScript", "Windows", "macOS", "Linux"],
+        link: "https://github.com/Osama-Alghoul/PowerMeter",
+        stats: [
+          { label: "Role", value: "Contributor" },
+          { label: "Dependencies", value: "Zero packages" },
+        ],
         architecture: {
           layers: [
-            { nodes: [{ label: "Telegram Users", icon: "user" }] },
-            { nodes: [{ label: "Telegram API", icon: "cloud" }] },
             {
               nodes: [
                 {
-                  label: "Python Bot",
-                  sub: "bill calculator",
-                  icon: "bot",
+                  label: "Hardware",
+                  sub: "CPU · GPU · battery",
+                  icon: "static",
+                },
+                { label: "Smart Plug", sub: "optional", icon: "static" },
+              ],
+            },
+            {
+              group: "Runs on your computer",
+              nodes: [
+                {
+                  label: "Samplers",
+                  sub: "3 platforms",
+                  icon: "function",
+                  owner: "me",
+                },
+                {
+                  label: "Server",
+                  sub: "Python",
+                  icon: "server",
+                  owner: "shared",
+                },
+                {
+                  label: "SQLite",
+                  sub: "usage history",
+                  icon: "db",
+                  owner: "shared",
+                },
+              ],
+            },
+            {
+              nodes: [
+                {
+                  label: "Dashboard",
+                  sub: "local web page",
+                  icon: "frontend",
+                  owner: "shared",
+                },
+                {
+                  label: "Tray & Mini Window",
+                  sub: "Windows",
+                  icon: "frontend",
                   owner: "me",
                 },
               ],
             },
           ],
+          note: "Energy is counted only while plugged in, so battery use is never counted twice.",
         },
       },
     ],

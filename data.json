@@ -188,9 +188,9 @@
       "type": "personal - Python (discord.py), SQLite, web dashboard, Docker on a VPS"
     },
     {
-      "name": "Telegram bot to count electricity usage",
-      "link": "https://t.me/osssghoul3addad_bot",
-      "type": "personal"
+      "name": "Power Meter - live electricity usage and cost for your computer",
+      "link": "https://github.com/Osama-Alghoul/PowerMeter",
+      "type": "open source contribution - Python, SQLite, Windows/macOS/Linux"
     }
   ]
 }
